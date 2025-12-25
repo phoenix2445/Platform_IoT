@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:orientation="vertical"
+    android:paddingTop="50dp"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MRT MONITOR"
+                android:textColor="#38BDF8"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status: Connecting..."
+                android:textColor="#FACC15"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnSelectTrain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="#1E293B"
+                app:cardCornerRadius="8dp">
+                <TextView
+                    android:id="@+id/tvUnitName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="TR-001 ▼"
+                    android:textColor="#FACC15"
+                    android:textStyle="bold"/>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnSelectCarriage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#1E293B"
+                app:cardCornerRadius="8dp">
+                <TextView
+                    android:id="@+id/tvCarriageName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp"
+                    android:text="G-1 ▼"
+                    android:textColor="#22D3EE"
+                    android:textStyle="bold"/>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        app:cardBackgroundColor="#334155"
+        app:cardCornerRadius="8dp">
+        <LinearLayout
+            android:id="@+id/alertContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="10dp" />
+    </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView android:text="Roda 1 (W-1)" android:textColor="#A78BFA" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="250dp" android:orientation="horizontal" android:layout_marginBottom="20dp">
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartVib1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartTemp1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView android:text="Roda 2 (W-2)" android:textColor="#A78BFA" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="250dp" android:orientation="horizontal" android:layout_marginBottom="20dp">
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartVib2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartTemp2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView android:text="Roda 3 (W-3)" android:textColor="#A78BFA" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="250dp" android:orientation="horizontal" android:layout_marginBottom="20dp">
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartVib3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartTemp3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            </LinearLayout>
+
+            <TextView android:text="Roda 4 (W-4)" android:textColor="#A78BFA" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="250dp" android:orientation="horizontal" android:layout_marginBottom="40dp">
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartVib4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.github.mikephil.charting.charts.LineChart android:id="@+id/chartTemp4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
